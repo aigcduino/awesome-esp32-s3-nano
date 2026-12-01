@@ -91,16 +91,16 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 
 ## 板级支持与核心
 
-- [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) - 真正带 `nano_nora` 板定义的 Arduino 核心：16MB Flash、OPI PSRAM、DFU 上传，还有"Arduino 引脚编号 / 原生 GPIO"切换菜单。 *(★17.7k)*
+- [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) - 真正带 `nano_nora` 板定义的 Arduino 核心：16MB Flash、OPI PSRAM、DFU 上传，还有"Arduino 引脚编号 / 原生 GPIO"切换菜单。 *(★17.8k)*
 - [arduino/arduino-esp32](https://github.com/arduino/arduino-esp32) - Arduino 自家的 ESP32 核心，只有裸 NORA-W10 模块的 `nora_w10` 变体（4MB Flash、QSPI PSRAM），**不是**完整的 Nano ESP32 板。 *(无板级支持, ★43)*
 - [platformio/platform-espressif32](https://github.com/platformio/platform-espressif32) - 在 `platformio.ini` 里写 `board = arduino_nano_esp32`，即得 ESP32-S3 / 16MB + Arduino 核心的组合。 *(★1.2k)*
 - [micropython/micropython](https://github.com/micropython/micropython) - `ports/esp32/boards/ARDUINO_NANO_ESP32` 就是官方 MicroPython 板定义。 *(★22.2k)*
 - [adafruit/circuitpython](https://github.com/adafruit/circuitpython) - `ports/espressif/boards/arduino_nano_esp32s3`，走 UF2 刷入的 CircuitPython。 *(★4.6k)*
 - [RIOT-OS/RIOT](https://github.com/RIOT-OS/RIOT) - Makefile 里 `BOARD=arduino-nano-esp32` 即可。 *(★5.8k)*
-- [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) - 用 Go 写固件。没有 Nano ESP32 专用 target，用 `-target=esp32s3-generic`。 *(通用 ESP32-S3, ★17.9k)*
+- [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) - 用 Go 写固件。没有 Nano ESP32 专用 target，用 `-target=esp32s3-generic`。 *(通用 ESP32-S3, ★18k)*
 - [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) - 裸机 Rust HAL，开 `esp32s3` feature 即可，没有对应 board crate。 *(通用 ESP32-S3, ★2.2k)*
-- [espressif/esp-idf](https://github.com/espressif/esp-idf) - Espressif 官方框架。target 选 `esp32s3`，Flash 大小与 OPI PSRAM 得自己配。 *(通用 ESP32-S3, ★19.4k)*
-- [Wireless-TAG-Maker/WT_BSP](https://github.com/Wireless-TAG-Maker/WT_BSP) - 启明云端自家的 ESP-IDF 板级支持包：RGB 灯、按键、显示、摄像头统一 API。官方标称覆盖 TINY 系列，NANO 是否在列需看 `idf.py set-board` 的板卡清单。 *(通用 ESP32-S3, ★8)*
+- [espressif/esp-idf](https://github.com/espressif/esp-idf) - Espressif 官方框架。target 选 `esp32s3`，Flash 大小与 OPI PSRAM 得自己配。 *(通用 ESP32-S3, ★19.7k)*
+- [Wireless-TAG-Maker/WT_BSP](https://github.com/Wireless-TAG-Maker/WT_BSP) - 启明云端自家的 ESP-IDF 板级支持包：RGB 灯、按键、显示、摄像头统一 API。官方标称覆盖 TINY 系列，NANO 是否在列需看 `idf.py set-board` 的板卡清单。 *(通用 ESP32-S3, ★13)*
 
 ## ESP-IDF 板级支持
 
@@ -110,15 +110,15 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 ## 工具链与烧录
 
 - [arduino/arduino-cli](https://github.com/arduino/arduino-cli) - 命令行编译、上传、板卡探测 —— Quickstart 跑的就是它（`--fqbn esp32:esp32:nano_nora`）。 *(通用 ESP32-S3, ★5.1k)*
-- [espressif/esptool](https://github.com/espressif/esptool) - 底层烧录工具。DFU 上传卡住、或要整片 16MB Flash 备份/恢复时用它。 *(通用 ESP32-S3, ★6.5k)*
+- [espressif/esptool](https://github.com/espressif/esptool) - 底层烧录工具。DFU 上传卡住、或要整片 16MB Flash 备份/恢复时用它。 *(通用 ESP32-S3, ★6.6k)*
 
 ## 开箱即用的固件
 
-- [esphome/esphome](https://github.com/esphome/esphome) - 用 YAML 配置传感器/开关的固件，支持 OTA，不用写 C++。 *(通用 ESP32-S3, ★12k)*
-- [wled/WLED](https://github.com/wled/WLED) - WS2812 灯效固件；板载那颗 WS2812 也能当成一条灯带玩。 *(通用 ESP32-S3, ★19k)*
-- [arendst/Tasmota](https://github.com/arendst/Tasmota) - 通用 IoT 固件，自带 Web UI，有 ESP32-S3 编译目标。 *(通用 ESP32-S3, ★25k)*
-- [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) - 基于 MCP 的语音聊天机器人固件；适配新板基本就是改引脚宏。 *(通用 ESP32-S3, ★32.6k)*
-- [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) - 把权重放 Flash，在 ESP32-S3 上跑约 2900 万参数 LLM——这块板的 8MB PSRAM + 16MB Flash 正是它的目标硬件。 *(通用 ESP32-S3, ★4.6k)*
+- [esphome/esphome](https://github.com/esphome/esphome) - 用 YAML 配置传感器/开关的固件，支持 OTA，不用写 C++。 *(通用 ESP32-S3, ★12.2k)*
+- [wled/WLED](https://github.com/wled/WLED) - WS2812 灯效固件；板载那颗 WS2812 也能当成一条灯带玩。 *(通用 ESP32-S3, ★19.2k)*
+- [arendst/Tasmota](https://github.com/arendst/Tasmota) - 通用 IoT 固件，自带 Web UI，有 ESP32-S3 编译目标。 *(通用 ESP32-S3, ★25.1k)*
+- [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) - 基于 MCP 的语音聊天机器人固件；适配新板基本就是改引脚宏。 *(通用 ESP32-S3, ★34.1k)*
+- [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) - 把权重放 Flash，在 ESP32-S3 上跑约 2900 万参数 LLM——这块板的 8MB PSRAM + 16MB Flash 正是它的目标硬件。 *(通用 ESP32-S3, ★4.7k)*
 
 ## 项目与示例
 
@@ -145,17 +145,17 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 ## 常用库
 
 - [FastLED/FastLED](https://github.com/FastLED/FastLED) - 可寻址灯带驱动，ESP32-S3 支持良好。 *(通用 ESP32-S3, ★7.5k)*
-- [adafruit/Adafruit_NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) - 更轻量的 WS2812 驱动。 *(通用 ESP32-S3)*
-- [hathach/tinyusb](https://github.com/hathach/tinyusb) - Arduino 的 HID/MSC 底层就是它；要做 USB 复合设备直接用它。 *(通用 ESP32-S3)*
-- [78/esp-wifi-connect](https://github.com/78/esp-wifi-connect) - 开箱可用的 Wi-Fi 配网组件 —— 官方 web-radio 例程就是用它做 BOOT 键配网。 *(通用 ESP32-S3, ★101)*
+- [adafruit/Adafruit_NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) - 更轻量的 WS2812 驱动。 *(通用 ESP32-S3, ★3.4k)*
+- [hathach/tinyusb](https://github.com/hathach/tinyusb) - Arduino 的 HID/MSC 底层就是它；要做 USB 复合设备直接用它。 *(通用 ESP32-S3, ★7.3k)*
+- [78/esp-wifi-connect](https://github.com/78/esp-wifi-connect) - 开箱可用的 Wi-Fi 配网组件 —— 官方 web-radio 例程就是用它做 BOOT 键配网。 *(通用 ESP32-S3, ★105)*
 
 ## 仿真与模拟
 
-- [wokwi/wokwi-boards](https://github.com/wokwi/wokwi-boards) - wokwi.com 的板定义，含 `arduino-nano-esp32`，没硬件也能开发和分享。 *(★45)*
+- [wokwi/wokwi-boards](https://github.com/wokwi/wokwi-boards) - wokwi.com 的板定义，含 `arduino-nano-esp32`，没硬件也能开发和分享。 *(★46)*
 
 ## 硬件、文档与厂商支持
 
-- [arduino/docs-content](https://github.com/arduino/docs-content) - Arduino 官方文档的源仓库，含 Nano ESP32 相关页面。 *(★398)*
+- [arduino/docs-content](https://github.com/arduino/docs-content) - Arduino 官方文档的源仓库，含 Nano ESP32 相关页面。 *(★405)*
 - [CMB27/Nano2UNO-Adapter-3V3](https://github.com/CMB27/Nano2UNO-Adapter-3V3) - 把 3.3V Nano 规格板转成 UNO 外形的转接板，手头已有扩展板时很省事。 *(无板级支持, ★0)*
 
 ## 兼容板与近亲板
