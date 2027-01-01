@@ -91,16 +91,16 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 
 ## Board support & cores
 
-- [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) - The Arduino core that actually ships the `nano_nora` board definition — 16 MB flash, OPI PSRAM, DFU upload, plus the "Arduino pin / native GPIO" menu. *(★17.8k)*
+- [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) - The Arduino core that actually ships the `nano_nora` board definition — 16 MB flash, OPI PSRAM, DFU upload, plus the "Arduino pin / native GPIO" menu. *(★18.1k)*
 - [arduino/arduino-esp32](https://github.com/arduino/arduino-esp32) - Arduino's own ESP32 core. It only ships the bare `nora_w10` module variant (4 MB flash, QSPI PSRAM), which is **not** a complete Nano ESP32 board. *(no board support, ★43)*
 - [platformio/platform-espressif32](https://github.com/platformio/platform-espressif32) - `board = arduino_nano_esp32` in `platformio.ini` gives an ESP32-S3 / 16 MB setup with the Arduino core. *(★1.2k)*
-- [micropython/micropython](https://github.com/micropython/micropython) - `ports/esp32/boards/ARDUINO_NANO_ESP32` is the official MicroPython board definition. *(★22.2k)*
+- [micropython/micropython](https://github.com/micropython/micropython) - `ports/esp32/boards/ARDUINO_NANO_ESP32` is the official MicroPython board definition. *(★22.4k)*
 - [adafruit/circuitpython](https://github.com/adafruit/circuitpython) - `ports/espressif/boards/arduino_nano_esp32s3` — CircuitPython with UF2 flashing. *(★4.6k)*
-- [RIOT-OS/RIOT](https://github.com/RIOT-OS/RIOT) - `BOARD=arduino-nano-esp32` in the Makefile. *(★5.8k)*
-- [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) - Go for microcontrollers. No Nano ESP32 target yet — use `-target=esp32s3-generic`. *(generic ESP32-S3, ★18k)*
-- [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) - Bare-metal Rust HAL. Enable the `esp32s3` feature; there is no board crate for this one. *(generic ESP32-S3, ★2.2k)*
-- [espressif/esp-idf](https://github.com/espressif/esp-idf) - Official Espressif framework. Target `esp32s3`, then set flash size and OPI PSRAM yourself. *(generic ESP32-S3, ★19.7k)*
-- [Wireless-TAG-Maker/WT_BSP](https://github.com/Wireless-TAG-Maker/WT_BSP) - Wireless-TAG's own board support package for ESP-IDF — unified RGB LED, button, display and camera API. Officially targets the TINY series; check `idf.py set-board` before assuming NANO support. *(generic ESP32-S3, ★13)*
+- [RIOT-OS/RIOT](https://github.com/RIOT-OS/RIOT) - `BOARD=arduino-nano-esp32` in the Makefile. *(★5.9k)*
+- [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) - Go for microcontrollers. No Nano ESP32 target yet — use `-target=esp32s3-generic`. *(generic ESP32-S3, ★18.3k)*
+- [esp-rs/esp-hal](https://github.com/esp-rs/esp-hal) - Bare-metal Rust HAL. Enable the `esp32s3` feature; there is no board crate for this one. *(generic ESP32-S3, ★2.3k)*
+- [espressif/esp-idf](https://github.com/espressif/esp-idf) - Official Espressif framework. Target `esp32s3`, then set flash size and OPI PSRAM yourself. *(generic ESP32-S3, ★19.9k)*
+- [Wireless-TAG-Maker/WT_BSP](https://github.com/Wireless-TAG-Maker/WT_BSP) - Wireless-TAG's own board support package for ESP-IDF — unified RGB LED, button, display and camera API. Officially targets the TINY series; check `idf.py set-board` before assuming NANO support. *(generic ESP32-S3, ★17)*
 
 ## ESP-IDF board support
 
@@ -114,15 +114,15 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 
 ## Ready-to-flash firmware
 
-- [esphome/esphome](https://github.com/esphome/esphome) - YAML-driven firmware for sensors and switches with OTA — no C++ needed. *(generic ESP32-S3, ★12.2k)*
-- [wled/WLED](https://github.com/wled/WLED) - Addressable-LED effects firmware. The on-board WS2812 counts as an LED strip too. *(generic ESP32-S3, ★19.2k)*
+- [esphome/esphome](https://github.com/esphome/esphome) - YAML-driven firmware for sensors and switches with OTA — no C++ needed. *(generic ESP32-S3, ★12.4k)*
+- [wled/WLED](https://github.com/wled/WLED) - Addressable-LED effects firmware. The on-board WS2812 counts as an LED strip too. *(generic ESP32-S3, ★19.4k)*
 - [arendst/Tasmota](https://github.com/arendst/Tasmota) - Universal IoT firmware with a web UI; ESP32-S3 builds are available. *(generic ESP32-S3, ★25.1k)*
-- [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) - MCP-based voice chatbot firmware. Adding a new board is mostly pin macros. *(generic ESP32-S3, ★34.1k)*
-- [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) - Runs a ~29M-parameter LLM on an ESP32-S3 by keeping weights in flash — this board's 8 MB PSRAM + 16 MB flash is exactly the target hardware. *(generic ESP32-S3, ★4.7k)*
+- [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) - MCP-based voice chatbot firmware. Adding a new board is mostly pin macros. *(generic ESP32-S3, ★35.5k)*
+- [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) - Runs a ~29M-parameter LLM on an ESP32-S3 by keeping weights in flash — this board's 8 MB PSRAM + 16 MB flash is exactly the target hardware. *(generic ESP32-S3, ★4.8k)*
 
 ## Projects & examples
 
-- [jrodanapolis/WE_AV-ABR_GPC_NanoESP32](https://github.com/jrodanapolis/WE_AV-ABR_GPC_NanoESP32) - Coffee gear-pump controller for a real espresso machine — rare production-style Nano ESP32 codebase. *(★22)*
+- [jrodanapolis/WE_AV-ABR_GPC_NanoESP32](https://github.com/jrodanapolis/WE_AV-ABR_GPC_NanoESP32) - Coffee gear-pump controller for a real espresso machine — rare production-style Nano ESP32 codebase. *(★24)*
 - [metanav/Nano_ESP32_Linux](https://github.com/metanav/Nano_ESP32_Linux) - Linux running on a Nano ESP32 — a lesson in squeezing every byte. *(★21)*
 - [marcinsaj/Flipo-Clock-4x7-Segment-Flip-Disc-Display](https://github.com/marcinsaj/Flipo-Clock-4x7-Segment-Flip-Disc-Display) - Flip-disc clock with firmware, PCB and enclosure. *(★9)*
 - [ZelTroN-2k3/Doom-Nano-ESP32](https://github.com/ZelTroN-2k3/Doom-Nano-ESP32) - DOOM ported to the Nano ESP32 — a masterclass in RAM/PSRAM budgeting. *(★4)*
@@ -144,18 +144,18 @@ arduino-cli compile --fqbn esp32:esp32:nano_nora .
 
 ## Libraries
 
-- [FastLED/FastLED](https://github.com/FastLED/FastLED) - Addressable LED driver with solid ESP32-S3 support. *(generic ESP32-S3, ★7.5k)*
-- [adafruit/Adafruit_NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) - Lighter-weight WS2812 driver. *(generic ESP32-S3, ★3.4k)*
-- [hathach/tinyusb](https://github.com/hathach/tinyusb) - The USB stack under Arduino's HID/MSC support — reach for it when you need composite devices. *(generic ESP32-S3, ★7.3k)*
-- [78/esp-wifi-connect](https://github.com/78/esp-wifi-connect) - Drop-in Wi-Fi provisioning component — the official web-radio demo uses it to serve its BOOT-button setup AP. *(generic ESP32-S3, ★105)*
+- [FastLED/FastLED](https://github.com/FastLED/FastLED) - Addressable LED driver with solid ESP32-S3 support. *(generic ESP32-S3, ★7.6k)*
+- [adafruit/Adafruit_NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) - Lighter-weight WS2812 driver. *(generic ESP32-S3, ★3.5k)*
+- [hathach/tinyusb](https://github.com/hathach/tinyusb) - The USB stack under Arduino's HID/MSC support — reach for it when you need composite devices. *(generic ESP32-S3, ★7.4k)*
+- [78/esp-wifi-connect](https://github.com/78/esp-wifi-connect) - Drop-in Wi-Fi provisioning component — the official web-radio demo uses it to serve its BOOT-button setup AP. *(generic ESP32-S3, ★106)*
 
 ## Simulation & emulation
 
-- [wokwi/wokwi-boards](https://github.com/wokwi/wokwi-boards) - Board definitions for wokwi.com, including `arduino-nano-esp32` — develop and share without hardware. *(★46)*
+- [wokwi/wokwi-boards](https://github.com/wokwi/wokwi-boards) - Board definitions for wokwi.com, including `arduino-nano-esp32` — develop and share without hardware. *(★47)*
 
 ## Hardware, docs & vendor support
 
-- [arduino/docs-content](https://github.com/arduino/docs-content) - Source of Arduino's official documentation, including the Nano ESP32 pages. *(★405)*
+- [arduino/docs-content](https://github.com/arduino/docs-content) - Source of Arduino's official documentation, including the Nano ESP32 pages. *(★414)*
 - [CMB27/Nano2UNO-Adapter-3V3](https://github.com/CMB27/Nano2UNO-Adapter-3V3) - Adapter that drops a 3.3 V Nano-format board into UNO shields — handy when the shield already exists and you want this board on it. *(no board support, ★0)*
 
 ## Compatible & sibling boards
